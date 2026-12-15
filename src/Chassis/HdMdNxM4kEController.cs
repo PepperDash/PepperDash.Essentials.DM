@@ -162,7 +162,7 @@ namespace PepperDash.Essentials.DM.Chassis
         {
             public HdMdNxM4kEFactory()
             {
-                MinimumEssentialsFrameworkVersion = "3.0.0";
+                MinimumEssentialsFrameworkVersion = "3.3.1";
                 TypeNames = new List<string>() {"hdmd4x14ke"};
             }
 

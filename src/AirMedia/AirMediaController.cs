@@ -440,7 +440,7 @@ namespace PepperDash.Essentials.DM.AirMedia
     {
         public AirMediaControllerFactory()
         {
-            MinimumEssentialsFrameworkVersion = "3.0.0";
+            MinimumEssentialsFrameworkVersion = "3.3.1";
             TypeNames = new List<string>() { "am200", "am300", "am3200" };
         }
 
@@ -477,7 +477,8 @@ namespace PepperDash.Essentials.DM.AirMedia
             }
             catch (Exception ex)
             {
-                Debug.LogError(ex, "AirMedia factory failed for '{0}' at stage '{1}': {2}", dc.Key, stage, ex.ToString());
+                // Not Debug.LogError(ex, ...): in Essentials 3.3.1 that overload passes a null template, so Serilog drops the entry.
+                Debug.LogMessage(ex, "AirMedia factory failed for '{0}' at stage '{1}': {2}", null, dc.Key, stage, ex.ToString());
                 return null;
             }
         }

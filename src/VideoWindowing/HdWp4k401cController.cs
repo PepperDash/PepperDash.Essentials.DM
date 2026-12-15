@@ -417,7 +417,7 @@ namespace PepperDash.Essentials.DM.VideoWindowing
         {
             public HdWp4k401cControllerFactory()
             {
-                MinimumEssentialsFrameworkVersion = "3.0.0";
+                MinimumEssentialsFrameworkVersion = "3.3.1";
                 TypeNames = new List<string>() { "hdWp4k401c" };
             }
 
