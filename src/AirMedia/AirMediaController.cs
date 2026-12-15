@@ -446,33 +446,40 @@ namespace PepperDash.Essentials.DM.AirMedia
 
         public override EssentialsDevice BuildDevice(DeviceConfig dc)
         {
-            var type = dc.Type.ToLower();
-
-            Debug.LogDebug("Factory Attempting to create new AirMedia Device");
-
-            var props = dc.Properties.ToObject<AirMediaPropertiesConfig>();
-            Am3x00 amDevice = null;
-            switch (type)
+            // TROUBLESHOOTING: wrapped so any failure is logged with the full exception and the stage that failed.
+            var stage = "start";
+            try
             {
-                case "am200" :
+                var type = dc.Type.ToLower();
+
+                Debug.LogDebug("Factory Attempting to create new AirMedia Device '{0}' of type '{1}'", dc.Key, type);
+
+                stage = "deserialize properties";
+                var props = dc.Properties.ToObject<AirMediaPropertiesConfig>();
+
+                stage = string.Format("create Crestron {0} at IPID {1:X2}", type, props.Control.IpIdInt);
+                Am3x00 amDevice = null;
+                switch (type)
                 {
-                    amDevice = new Am200(props.Control.IpIdInt, Global.ControlSystem);
-                    break;
+                    case "am200":
+                        amDevice = new Am200(props.Control.IpIdInt, Global.ControlSystem);
+                        break;
+                    case "am300":
+                        amDevice = new Am300(props.Control.IpIdInt, Global.ControlSystem);
+                        break;
+                    case "am3200":
+                        amDevice = new Am3200(props.Control.IpIdInt, Global.ControlSystem);
+                        break;
                 }
-                case "am300" :
-                {
-                    amDevice = new Am300(props.Control.IpIdInt, Global.ControlSystem);
-                    break;
-                }
-                case "am3200" :
-                {
-                    amDevice = new Am3200(props.Control.IpIdInt, Global.ControlSystem);
-                    break;
-                }
+
+                stage = "construct AirMediaController";
+                return new AirMediaController(dc.Key, dc.Name, amDevice, dc, props);
             }
-
-            return new AirMediaController(dc.Key, dc.Name, amDevice, dc, props);
-
+            catch (Exception ex)
+            {
+                Debug.LogError(ex, "AirMedia factory failed for '{0}' at stage '{1}': {2}", dc.Key, stage, ex.ToString());
+                return null;
+            }
         }
     }
 }
