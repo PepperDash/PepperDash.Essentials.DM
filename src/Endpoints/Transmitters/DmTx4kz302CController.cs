@@ -312,6 +312,14 @@ namespace PepperDash.Essentials.DM
 
         public void ExecuteSwitch(object inputSelector, object outputSelector, eRoutingSignalType signalType)
         {
+            // Essentials passes a null input to clear a route. The DM and HDMI loop outputs share one video
+            // source, so keep the current input: disabling it would also blank whatever the other output feeds.
+            if (inputSelector == null)
+            {
+                Debug.LogVerbose(this, "Route cleared; keeping the current input");
+                return;
+            }
+
             try
             {
                 Debug.LogVerbose(this, "Attempting to switch InputSelector {0}", ((eVst)inputSelector).ToString());

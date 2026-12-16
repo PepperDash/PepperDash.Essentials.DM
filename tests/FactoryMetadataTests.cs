@@ -19,10 +19,10 @@ public class FactoryMetadataTests
 
     /// <summary>
     /// Scans all .cs files in the src directory for factory constructors and verifies
-    /// that MinimumEssentialsFrameworkVersion is set to "3.0.0" in each one.
+    /// that MinimumEssentialsFrameworkVersion is set to "3.3.1" in each one.
     /// </summary>
     [Fact]
-    public void All_Factory_Sources_Set_MinimumEssentialsFrameworkVersion_To_3()
+    public void All_Factory_Sources_Set_MinimumEssentialsFrameworkVersion_To_3_3_1()
     {
         var srcDir = Path.GetFullPath(Path.Combine(
             AppContext.BaseDirectory, "..", "..", "..", "..", "src"));
@@ -48,9 +48,9 @@ public class FactoryMetadataTests
                 {
                     issues.Add($"{factoryName}: MinimumEssentialsFrameworkVersion not set");
                 }
-                else if (!content.Contains("\"3.0.0\""))
+                else if (!content.Contains("\"3.3.1\""))
                 {
-                    issues.Add($"{factoryName}: MinimumEssentialsFrameworkVersion is not \"3.0.0\"");
+                    issues.Add($"{factoryName}: MinimumEssentialsFrameworkVersion is not \"3.3.1\"");
                 }
                 break;
             }
@@ -62,7 +62,7 @@ public class FactoryMetadataTests
         }
 
         issues.Should().BeEmpty(
-            $"all factories must set MinimumEssentialsFrameworkVersion to \"3.0.0\":\n{string.Join("\n", issues)}");
+            $"all factories must set MinimumEssentialsFrameworkVersion to \"3.3.1\":\n{string.Join("\n", issues)}");
     }
 
     // -------------------------------------------------------------------

@@ -547,7 +547,7 @@ namespace PepperDash.Essentials.DM
     {
         public DmTxControllerFactory()
         {
-            MinimumEssentialsFrameworkVersion = "3.0.0";
+            MinimumEssentialsFrameworkVersion = "3.3.1";
             TypeNames = new List<string>
             {
                 "dmtx200c",

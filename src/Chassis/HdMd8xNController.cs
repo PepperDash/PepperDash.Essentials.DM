@@ -552,7 +552,7 @@ namespace PepperDash.Essentials.DM.Chassis
 		{
 			public HdMd8xNControllerFactory()
 			{
-                MinimumEssentialsFrameworkVersion = "3.0.0";
+                MinimumEssentialsFrameworkVersion = "3.3.1";
                 TypeNames = new List<string>() { "hdmd8x2", "hdmd8x1" };
 			}
 
