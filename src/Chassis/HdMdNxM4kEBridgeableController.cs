@@ -467,7 +467,7 @@ namespace PepperDash.Essentials.DM.Chassis
 		{
 			public HdMdNxM4kEControllerFactory()
 			{
-                MinimumEssentialsFrameworkVersion = "2.39.0";
+                MinimumEssentialsFrameworkVersion = "2.40.0";
                 TypeNames = new List<string>() { "hdmd4x14ke-bridgeable", "hdmd4x24ke", "hdmd6x24ke" };
 			}
 

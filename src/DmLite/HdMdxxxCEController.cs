@@ -283,7 +283,7 @@ namespace PepperDash.Essentials.DM
     {
         public HdMdxxxCEControllerFactory()
         {
-            MinimumEssentialsFrameworkVersion = "2.39.0";
+            MinimumEssentialsFrameworkVersion = "2.40.0";
             TypeNames = new List<string>() { "hdmd400ce", "hdmd300ce", "hdmd200ce", "hdmd200c1ge"};
         }
 

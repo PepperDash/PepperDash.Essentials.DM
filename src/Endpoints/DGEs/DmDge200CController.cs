@@ -61,7 +61,7 @@ namespace PepperDash.Essentials.DM.Endpoints.DGEs
 	{
 		public DmDge200CControllerFactory()
 		{
-            MinimumEssentialsFrameworkVersion = "2.39.0";
+            MinimumEssentialsFrameworkVersion = "2.40.0";
             TypeNames = new List<string>() { "dmdge200c" };
 		}
 

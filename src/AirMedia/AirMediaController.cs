@@ -371,7 +371,7 @@ namespace PepperDash.Essentials.DM.AirMedia
     {
         public AirMediaControllerFactory()
         {
-            MinimumEssentialsFrameworkVersion = "2.39.0";
+            MinimumEssentialsFrameworkVersion = "2.40.0";
             TypeNames = new List<string>() { "am200", "am300", "am3200" };
         }
 
